@@ -98,7 +98,23 @@
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:00D2FF,100:0A1120&height=3" width="100%" />
 
-## 1. Kubernetes Platform & Istio Service Mesh
+## 1. Azure Landing Zone (Cloud Adoption Framework - CAF)
+
+```mermaid
+graph TD
+    Root["Tenant Root Group"] --> Plat["Platform MG"]
+    Root --> LZ["Landing Zones MG"]
+    Root --> SB["Sandbox MG"]
+    Plat --> ID["Identity Subscription"]
+    Plat --> CONN["Connectivity Subscription (Hub VNet + Firewall)"]
+    Plat --> MGMT["Management Subscription (Log Analytics + Automation)"]
+    LZ --> CORP["Corp (AKS & Internal Workloads)"]
+    LZ --> ONLINE["Online (Public Ingress & API Gateway)"]
+```
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:A78BFA,100:0A1120&height=3" width="100%" />
+
+## 2. Kubernetes Platform & Istio Service Mesh
 
 ```mermaid
 graph TD
